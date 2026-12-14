@@ -134,11 +134,14 @@ SKIP_DIRS = {
 }
 
 
+SECRET_RULES = {"ASVS-1.1", "ASVS-1.2"}   # their matching line holds the secret itself: never copy it into reports
+
+
 def iter_source_files(root: Path, allowed_ext: set[str]):
     for path in root.rglob("*"):
         if not path.is_file():
             continue
-        if any(part in SKIP_DIRS for part in path.parts):
+        if any(part in SKIP_DIRS for part in path.relative_to(root).parts):   # folders above the root do not count
             continue
         if path.suffix.lower() not in allowed_ext:
             continue
@@ -175,7 +178,9 @@ def scan(root: Path, level: int) -> ScanResult:
                         severity=pat["severity"],
                         file=str(path.relative_to(root)),
                         line=line_no,
-                        snippet=snippet.strip()[:120],
+                        snippet="(redacted: this line holds a secret)"
+                        if any(p["id"] in SECRET_RULES and r.search(snippet) for p, r in compiled)
+                        else snippet.strip()[:120],
                     )
                 )
     return result

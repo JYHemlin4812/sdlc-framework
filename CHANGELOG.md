@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `asvs_scanner.py`: a line holding a secret is no longer copied into reports; skipped folder names are matched below the scanned root only (a checkout under a folder named `build` was not scanned at all).
+- `deploy_init.ps1`: UTF-8 BOM, so Windows PowerShell 5.1 reads its non-ASCII text correctly.
+
 ### Added
 - `installer/`: first step (E1) of the Python installer: domain, derived inventory, path safety, atomic replace, shared lock, backups, single entry point `installer/install.py`, and an exit-code parity suite against the Bash and PowerShell scripts.
 - Python installer, steps E2 to E6: `python installer/install.py install | verify | uninstall | capture | restore | scan-fuites` (Python 3.9+, standard library only, git 2.26+), with ownership proof by recorded hashes or Git history, and the differences from the scripts listed in `installer/parite.md`.

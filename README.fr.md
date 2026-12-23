@@ -37,7 +37,7 @@ Autonome.
   (développeurs, analystes, concepteur de tests), `high` pour les agents de conception
   (architecte, facilitateur de discussion).
 - Les profils de modèles (`budget` / `balanced` / `quality` / `inherit`) se résolvent en
-  `claude-haiku-4-5`, `claude-sonnet-5` et `claude-opus-5-5`. Voir
+  `claude-haiku-5-5`, `claude-sonnet-5-5` et `claude-opus-5-5`. Voir
   [`claude/skills/sdlc/references/model-profiles.md`](claude/skills/sdlc/references/model-profiles.md).
 
 Mise à niveau depuis la v3.x : voir [`bundle/MIGRATION_v3_v4.md`](bundle/MIGRATION_v3_v4.md).

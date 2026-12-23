@@ -27,7 +27,7 @@ back to `exec`):
 | `quality` | Sonnet | Opus | Opus |
 | `inherit` | (session model) | (session model) | (session model) |
 
-Model IDs: Haiku = `claude-haiku-4-5`, Sonnet = `claude-sonnet-5`, Opus = `claude-opus-5-5`.
+Model IDs: Haiku = `claude-haiku-5-5`, Sonnet = `claude-sonnet-5-5`, Opus = `claude-opus-5-5`.
 
 ## Per-agent override
 
@@ -38,7 +38,7 @@ In `sdlc-config.json`:
   "model_profile": "balanced",
   "model_overrides": {
     "sdlc-architect": "claude-opus-5-5",
-    "sdlc-rust-dev": "claude-sonnet-5"
+    "sdlc-rust-dev": "claude-sonnet-5-5"
   }
 }
 ```
@@ -121,8 +121,8 @@ python skills/sdlc/scripts/model_profiler.py resolve `
 
 # Escalate a model
 python skills/sdlc/scripts/model_profiler.py escalate `
-  --from claude-haiku-4-5
-# → {"from": "claude-haiku-4-5", "to": "claude-sonnet-5", "escalated": true}
+  --from claude-haiku-5-5
+# → {"from": "claude-haiku-5-5", "to": "claude-sonnet-5-5", "escalated": true}
 ```
 
 ## Integration with the Agent tool
@@ -146,8 +146,8 @@ The `Agent` tool accepts the short names `haiku`/`sonnet`/`opus` in its `model` 
 
 | Full ID | Agent tool short name |
 |---|---|
-| `claude-haiku-4-5` | `haiku` |
-| `claude-sonnet-5` | `sonnet` |
+| `claude-haiku-5-5` | `haiku` |
+| `claude-sonnet-5-5` | `sonnet` |
 | `claude-opus-5-5` | `opus` |
 
 The effort comes from the spawned agent's frontmatter; the caller does not pass it.

@@ -1,6 +1,6 @@
 """model_profiler.py — SDLC model profile resolver.
 
-Model IDs: claude-haiku-4-5 (Haiku), claude-sonnet-5 (Sonnet),
+Model IDs: claude-haiku-5-5 (Haiku), claude-sonnet-5-5 (Sonnet),
 claude-opus-5-5 (Opus).
 
 Profiles (agent tiers: simple / exec / design):
@@ -19,7 +19,7 @@ Soft-failure escalation (when soft_failure_escalation=true):
 
 CLI usage:
   python model_profiler.py resolve --agent sdlc-architect --config sdlc-config.json
-  python model_profiler.py escalate --from claude-haiku-4-5
+  python model_profiler.py escalate --from claude-haiku-5-5
 """
 
 from __future__ import annotations
@@ -35,8 +35,8 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
 
-HAIKU = "claude-haiku-4-5"
-SONNET = "claude-sonnet-5"
+HAIKU = "claude-haiku-5-5"
+SONNET = "claude-sonnet-5-5"
 OPUS = "claude-opus-5-5"
 
 ESCALATION = {HAIKU: SONNET, SONNET: OPUS, OPUS: OPUS}

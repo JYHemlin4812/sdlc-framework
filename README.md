@@ -35,8 +35,8 @@ Standalone.
 - Each agent sets an `effort` level by tier in its frontmatter: `low` for simple agents
   (code-auditor, archive-manager), `medium` for execution agents (developers, analysts, test
   designer), `high` for design agents (architect, discussion facilitator).
-- Model profiles (`budget` / `balanced` / `quality` / `inherit`) resolve to `claude-haiku-4-5`,
-  `claude-sonnet-5` and `claude-opus-5-5`. See
+- Model profiles (`budget` / `balanced` / `quality` / `inherit`) resolve to `claude-haiku-5-5`,
+  `claude-sonnet-5-5` and `claude-opus-5-5`. See
   [`claude/skills/sdlc/references/model-profiles.md`](claude/skills/sdlc/references/model-profiles.md).
 
 Upgrading from v3.x: see [`bundle/MIGRATION_v3_v4.md`](bundle/MIGRATION_v3_v4.md).

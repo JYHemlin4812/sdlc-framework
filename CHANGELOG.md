@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `asvs_scanner.py`: a line holding a secret is no longer copied into reports; skipped folder names are matched below the scanned root only (a checkout under a folder named `build` was not scanned at all).
+- `deploy_init.ps1`: UTF-8 BOM, so Windows PowerShell 5.1 reads its non-ASCII text correctly.
+
 ### Added
 - `installer/`: first step (E1) of the Python installer: domain, derived inventory, path safety, atomic replace, shared lock, backups, single entry point `installer/install.py`, and an exit-code parity suite against the Bash and PowerShell scripts.
 - Python installer, steps E2 to E6: `python installer/install.py install | verify | uninstall | capture | restore | scan-fuites` (Python 3.9+, standard library only, git 2.26+), with ownership proof by recorded hashes or Git history, and the differences from the scripts listed in `installer/parite.md`.
@@ -17,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `sdlc-reviewer`: review loop rules. New diff only from round 3, change of approach when round 3 is not approved, the user decides at round 5; the reviewer template receives earlier findings (`{PREVIOUS_FINDINGS}`).
+- Model IDs: `model_profiler.py`, the `model_overrides` enum of `sdlc-config.schema.json`, `model-profiles.md`, `SKILL.md` and both READMEs move from `claude-haiku-4-5` / `claude-sonnet-5` to `claude-haiku-5-5` / `claude-sonnet-5-5` (Opus stays `claude-opus-5-5`), matching the agents' frontmatter. A project whose `model_overrides` still names an old ID keeps that model but no longer escalates it: replace the value. A test now checks that the profiler, the schema enum and the agents' frontmatter agree.
 - Agents: each `sdlc-*` agent pins a default model in its frontmatter (`claude-haiku-5-5` for simple, `claude-sonnet-5-5` for exec, `claude-opus-5-5` for design); a model resolved from `model_profile` and passed to the subagent call still takes precedence. Effort raised: exec agents `high` (test-designer keeps the default), `sdlc-discussion-facilitator` `xhigh`. `AGENTS.md` and `model-profiles.md` updated.
 - `verify` (Python) returns 2 (unavailable) when HEAD holds no file of the SDLC domain, instead of the vacuous 0 of the scripts (decision of 2026-11-26).
 - Uninstall removes only the bundle files whose hash matches the install manifest (`file_hashes`); a personal or hand-modified file in an SDLC folder is kept and reported. An older install whose manifest has no `file_hashes` keeps the previous behavior, with a warning before removal.

@@ -45,7 +45,7 @@ Version notes:
 - **4.0** — instructions rewritten in English, with artifacts written in the project's
   `output_language`; prompts tuned for Claude Opus 5.5 (calm imperatives, reasons given, no
   "think harder" prose); `effort` set per agent tier in agent frontmatter; model IDs updated
-  (`claude-haiku-4-5`, `claude-sonnet-5`, `claude-opus-5-5`).
+  (`claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`).
 
 Once installed, the skill lives under `~/.claude/skills/sdlc/` and the `/sdlc:*` commands are
 available natively. Check that no other installed command uses the `/sdlc:` prefix before

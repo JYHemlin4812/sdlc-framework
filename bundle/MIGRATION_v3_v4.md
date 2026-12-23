@@ -13,7 +13,7 @@ validating without edits; the steps below are optional clean-ups.
 | Instruction language | French | English (skills, commands, agents, references, scripts) |
 | Artifact language | French | Project's `output_language` (default: the language you write in) |
 | `sdlc-config.json` | `"version": "3.2"` | `"version": "4.0"` + optional `output_language` |
-| Model IDs | `claude-sonnet-4-6`, `claude-opus-4-7` | `claude-sonnet-5`, `claude-opus-5-5` (Haiku: `claude-haiku-4-5`) |
+| Model IDs | `claude-sonnet-4-6`, `claude-opus-4-7` | `claude-sonnet-5-5`, `claude-opus-5-5` (Haiku: `claude-haiku-5-5`) |
 | Agent frontmatter | no `effort` | `effort:` per tier (`low` / `medium` / `high`) |
 | `/sdlc:dev` flag | `--vague N` | `--wave N` (`--vague N` still accepted) |
 | Field markers | `**Dépend de**`, `**Fichiers cibles**` | `**Depends on**`, `**Target files**` (French still accepted) |
@@ -52,7 +52,8 @@ file in `~/.claude/agents/` to override.
    are written in the language you write in.
 
 4. Optional: if your config pins models in `model_overrides`, replace `claude-sonnet-4-6`
-   with `claude-sonnet-5` and `claude-opus-4-7` with `claude-opus-5-5`.
+   with `claude-sonnet-5-5` and `claude-opus-4-7` with `claude-opus-5-5`. Also replace
+   `claude-sonnet-5` with `claude-sonnet-5-5` and `claude-haiku-4-5` with `claude-haiku-5-5`.
 
 5. Run `/sdlc:gate` to confirm the project still passes.
 

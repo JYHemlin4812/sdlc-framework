@@ -22,6 +22,13 @@ Agent tool (general-purpose):
 
     {PLAN_OR_REQUIREMENTS}
 
+    ## Earlier review rounds
+
+    {PREVIOUS_FINDINGS}
+
+    If findings are listed, check that each one marked fixed is really fixed. Do not raise a
+    handled finding again unless the fix failed or new code reopens it.
+
     ## Git range to review
 
     **Base:** {BASE_SHA}
@@ -138,6 +145,7 @@ Agent tool (general-purpose):
   or the path to `3_conception.md`)
 - `{BASE_SHA}` — starting commit
 - `{HEAD_SHA}` — ending commit
+- `{PREVIOUS_FINDINGS}` — `none` at round 1; later, the earlier findings and what was done with each
 
 **Reviewer returns:** Strengths, Issues (Critical / Important / Minor, each
 marked confirmed / uncertain / suggestion and introduced / pre-existing),

@@ -68,6 +68,7 @@ Placeholders:
   or the path to `3_conception.md`)
 - `{BASE_SHA}` — starting commit
 - `{HEAD_SHA}` — ending commit
+- `{PREVIOUS_FINDINGS}` — `none` at round 1; later, the earlier findings and what was done with each
 
 **3. Filter and act on the report.** The reviewer reports every issue it
 finds, with a severity. Triage happens here, not in the reviewer:
@@ -80,6 +81,27 @@ finds, with a severity. Triage happens here, not in the reviewer:
   **suggestions** are optional.
 - If the reviewer is wrong, push back with technical reasoning (code or tests
   that show it works). See `sdlc-receive-review`.
+
+## Review loop
+
+One **round** is one review dispatch plus the fixes it leads to, on the same scope (a P###, a wave
+or a branch). Record the round number with the report in the P### notes, so a later session
+continues the count instead of starting over.
+
+- **Rounds 1 and 2:** the reviewer reads the full range of the change.
+- **From round 2:** give the reviewer the earlier findings and what was done with each (fixed,
+  rejected with the reason, deferred). A handled finding is raised again only if the fix failed or
+  new code reopens it.
+- **From round 3:** set `BASE_SHA` to the last commit reviewed, so only the new diff is read.
+- **Round 3 ends without approval** (a Critical or Important finding still open): reconsider the
+  approach before any further fix. Name what keeps failing, then split the work into
+  self-contained subtasks, each reviewed on its own, or change the design. A change to the plan
+  (A###, P###) is written in the planning documents and accepted by the user first.
+- **Round 5 ends without approval:** stop and ask the user to decide. Subtasks inherit the count,
+  so splitting or renaming the work does not reset it. The first review of a subtask reads its
+  full range.
+
+Why: repeated rounds on one approach tend to find new, narrower issues without converging.
 
 ## Example
 

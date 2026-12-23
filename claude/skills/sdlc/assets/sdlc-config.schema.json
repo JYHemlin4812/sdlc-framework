@@ -49,7 +49,7 @@
       "type": "object",
       "additionalProperties": {
         "type": "string",
-        "enum": ["claude-haiku-4-5", "claude-sonnet-5", "claude-opus-5-5"]
+        "enum": ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
       },
       "default": {},
       "description": "Per-agent model overrides (key = agent name, value = model ID). E.g. {\"sdlc-architect\": \"claude-opus-5-5\"}."

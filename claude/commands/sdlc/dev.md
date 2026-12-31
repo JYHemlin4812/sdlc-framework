@@ -16,6 +16,8 @@ Write artifact content and user-facing messages in the project's `output_languag
 3. For each P###: check Code Lock, then spawn one subagent per P### (Agent tool, when
    `fresh_context_per_task: true`) or run it inline. Delegate only whole P### tasks, never work
    doable in a handful of tool calls or a re-check of your own work, and respect `max_parallel_agents`.
+   Mutation checks that disable a cleanup, isolation or safety mechanism: redirect the side effects (TMP/TEMP to a temporary
+   folder) or clean up everything the mutated code could write, and report any residue left outside the project. Say so in the brief.
 4. Take the mutex through `lockfile_helper.py` before updating `STATE.md`.
 5. On failure: retry with model escalation, up to `max_retry_per_task`. When retries are exhausted,
    state the root-cause hypothesis and its evidence in the task notes, then mark the P### 🚫 and

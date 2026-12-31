@@ -14,7 +14,7 @@ Write artifact content and user-facing messages in the project's `output_languag
 
 ## Steps
 1. Read `documentation_tier` in `SDLC_PM/sdlc-config.json`. At tier `standard`, architecture is optional
-   (REV-003, option a): skip `sdlc-architect` unless the user asks for an architecture document. At tier
+   skip `sdlc-architect` unless the user asks for an architecture document. At tier
    `full` or `exhaustive` (and for legacy configs without a tier), always spawn `sdlc-architect` (Agent tool) to produce `2_architecture.md`
    (A###:E###, ADRs, ASCII diagram).
 1b. Decision acceptance (you, not the architect): present the new **Proposed** A### to the user and
